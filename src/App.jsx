@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import ClientForm from "./components/ClientForm";
+import ClientList from "./components/ClientList";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [clients, setClients] = useState([]);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("clients"));
+    if (saved && saved.length > 0) {
+      setClients(saved);
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("clients", JSON.stringify(clients));
+  }, [clients]);
+
+  const addClient = (client) => {
+    setClients((prev) => [...prev, client]);
+  };
+
+return (
+  <div>
+    <h1>Fichier client - C'ouaf Moustache</h1>
+    <ClientForm onAddClient={addClient} />
+    <ClientList clients={clients} />
+  </div>
+);
 }
 
-export default App
+export default App;
